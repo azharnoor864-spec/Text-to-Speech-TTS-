@@ -1,0 +1,235 @@
+:root {
+  --vc-bg: #0f1220;
+  --vc-panel: #171b2e;
+  --vc-panel-2: #1f2440;
+  --vc-border: #2a2f4a;
+  --vc-text: #eef0fb;
+  --vc-text-dim: #9aa0c3;
+  --vc-accent: #7c6cff;
+  --vc-accent-2: #4fd1c5;
+  --vc-danger: #ff5c7c;
+  --vc-user-bubble: linear-gradient(135deg, #7c6cff, #5a4bff);
+  --vc-assistant-bubble: #232847;
+  --vc-radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.voice-chat {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    radial-gradient(circle at 20% -10%, rgba(124, 108, 255, 0.25), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(79, 209, 197, 0.15), transparent 35%),
+    var(--vc-bg);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--vc-text);
+  padding: 24px 16px 120px;
+  overflow: hidden;
+}
+
+.vc-header {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 20px;
+}
+
+.vc-header .vc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--vc-accent-2);
+  box-shadow: 0 0 12px var(--vc-accent-2);
+}
+
+.vc-header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.vc-header span {
+  color: var(--vc-text-dim);
+  font-size: 13px;
+  margin-left: auto;
+}
+
+.messages {
+  width: 100%;
+  max-width: 720px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 4px 16px;
+  scroll-behavior: smooth;
+}
+
+.messages::-webkit-scrollbar {
+  width: 6px;
+}
+.messages::-webkit-scrollbar-thumb {
+  background: var(--vc-border);
+  border-radius: 3px;
+}
+
+.bubble {
+  max-width: 78%;
+  padding: 12px 16px;
+  border-radius: var(--vc-radius);
+  line-height: 1.5;
+  font-size: 15px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: vc-fade-in 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: var(--vc-user-bubble);
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+.bubble.assistant {
+  align-self: flex-start;
+  background: var(--vc-assistant-bubble);
+  border: 1px solid var(--vc-border);
+  border-bottom-left-radius: 6px;
+}
+
+.bubble.assistant:empty::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vc-text-dim);
+  animation: vc-pulse 1s infinite ease-in-out;
+}
+
+.bubble-sources {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--vc-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--vc-text-dim);
+}
+
+.ttfa-indicator {
+  align-self: center;
+  font-size: 12px;
+  color: var(--vc-accent-2);
+  background: rgba(79, 209, 197, 0.1);
+  border: 1px solid rgba(79, 209, 197, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.mic-button {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  padding: 16px 28px;
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, var(--vc-accent), #5a4bff);
+  box-shadow: 0 8px 24px rgba(124, 108, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.mic-button:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.mic-button.recording {
+  background: linear-gradient(135deg, var(--vc-danger), #ff2f5b);
+  box-shadow: 0 0 0 0 rgba(255, 92, 124, 0.6);
+  animation: vc-mic-pulse 1.4s infinite;
+}
+
+.mic-button.transcribing {
+  background: var(--vc-panel-2);
+  color: var(--vc-text-dim);
+  border: 1px solid var(--vc-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.mic-button.transcribing::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--vc-border);
+  border-top-color: var(--vc-accent-2);
+  animation: vc-spin 0.7s linear infinite;
+}
+
+.empty-state {
+  align-self: center;
+  margin: auto;
+  text-align: center;
+  color: var(--vc-text-dim);
+  font-size: 14px;
+  max-width: 320px;
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--vc-text);
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+@keyframes vc-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vc-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}
+
+@keyframes vc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vc-mic-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 92, 124, 0.55); }
+  70%  { box-shadow: 0 0 0 16px rgba(255, 92, 124, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 92, 124, 0); }
+}

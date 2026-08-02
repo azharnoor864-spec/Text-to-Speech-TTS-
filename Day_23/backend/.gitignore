@@ -1,0 +1,12 @@
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+reference_voice.wav
+cloned_voice_conditioning.pt
+*.wav
+*.pt
+*.bin

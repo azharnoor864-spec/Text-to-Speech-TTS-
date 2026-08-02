@@ -1,0 +1,41 @@
+# Python 3.11 — install with:  pip install -r requirements.txt
+#
+# Use coqui-tts (the maintained fork), NOT the original "TTS" package —
+# coqui-tts publishes prebuilt Windows/macOS wheels since 0.24.2, so this
+# should install without needing MSVC Build Tools at all.
+#
+# transformers is pinned below <4.50.0 because coqui-tts's XTTS code still
+# imports `isin_mps_friendly`, which newer transformers releases removed
+# (breaking change first appeared partway through the 4.5x series and
+# again more thoroughly in the 5.x line). If you hit an ImportError on
+# that symbol anyway, drop the pin lower: transformers==4.46.3 is a known
+# safe fallback.
+
+coqui-tts>=0.24.2
+transformers>=4.47.0,<4.50.0
+torch==2.3.1
+torchaudio==2.3.1
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+numpy==1.26.4
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+pydantic==2.9.2
+python-dotenv==1.0.1
+
+# TTS — use the maintained fork, not the original "TTS" package.
+# Ships prebuilt Windows/macOS wheels (no MSVC Build Tools needed).
+coqui-tts>=0.24.2
+transformers>=4.57,<5.0
+torch
+torchaudio
+librosa
+soundfile
+
+# Transcription for the /transcribe endpoint (mic input)
+faster-whisper==1.1.0
+
+# from Day 21 (already installed if continuing the same environment)
+# groq, sentence-transformers, chromadb, faiss-cpu, rank-bm25, etc.
